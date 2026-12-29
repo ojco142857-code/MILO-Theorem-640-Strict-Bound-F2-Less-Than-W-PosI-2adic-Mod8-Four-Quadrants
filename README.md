@@ -20,7 +20,7 @@ Entonces $F^2 < W$.
 
 ### Motores estructurales verificados (`Teorema640CotaF2MenorWPosIVerificado.lean`)
 
-1. **`motor1_cotas_refinadas_cuatro_cuadrantes_640`**: desglose exacto por $(s_2, \operatorname{sgn} q)$ en $W + 2 s_2 T = F^2 q$, demostrando $q \ge 3 \land F^2 < W$ ($s_2 = 1, q > 0$), $q \le -5 \land 5 F^2 < W$ ($s_2 = 1, q \le 0$), $q \ge 7 \land 7 F^2 < 3 W$ ($s_2 = -1, q > 0$) y $q \le -1 \land F^2 < W$ ($s_2 = -1, q \le 0$).
+1. **`motor1_cotas_refinadas_cuatro_cuadrantes_640`**: desglose exacto por $(s_2, \mathrm{sgn} q)$ en $W + 2 s_2 T = F^2 q$, demostrando $q \ge 3 \land F^2 < W$ ($s_2 = 1, q > 0$), $q \le -5 \land 5 F^2 < W$ ($s_2 = 1, q \le 0$), $q \ge 7 \land 7 F^2 < 3 W$ ($s_2 = -1, q > 0$) y $q \le -1 \land F^2 < W$ ($s_2 = -1, q \le 0$).
 2. **`motor2_salto_discreto_mod8_y_paridad_F_640`**: equivalencia $F^2 \bmod 8 = 1 \iff F \bmod 2 = 1$ y mejora discreta $F^2 + 8 \le W$ con $8 \mid (W - F^2)$.
 3. **`motor3_optimalidad_familias_infinitas_640`**: familias infinitas explícitas para todo impar $F \ge 3$ con $W = F^2 + 16$ en ambas ramas ($T_+ = F^2 - 8, q = 3$ y $T_- = F^2 + 8, q = -1$), probando que la constante $1$ en $F^2 < W$ es asintóticamente óptima ($W / F^2 \to 1$).
 4. **`motor4_necesidad_hipotesis_contraejemplos_640`**: tres contraejemplos enteros explícitos (`(3, 9, 0, 1)`, `(3, 5, 2, 1)` y `(3, 9, 9, 1)`) que prueban la necesidad estricta de $T \equiv 1 \pmod 8$, $W \equiv 1 \pmod 8$ y $T < W$.

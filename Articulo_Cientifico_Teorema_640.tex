@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+
+\title{\textbf{Cota diofántica incondicional $F^2 < W$ en Posición~I $(-1, -1)$ de la rama $c = 1$ mediante obstrucción $2$-ádica módulo $8$}\\[0.4em]
+\large Teorema \#640 del Índice Maestro de MILO (\texttt{cota\_F2\_menor\_W\_posI\_mm\_c1})}
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{28 de diciembre de 2026 (Honda, Tolima)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el programa de investigación MILO sobre cuadrados mágicos $3 \times 3$ de nueve cuadrados perfectos estrictamente positivos, distintos y primitivos ($9/9$), presentamos y certificamos formalmente en Lean~4.36.0 + Mathlib el \textbf{Teorema \#640} (\path{cota_F2_menor_W_posI_mm_c1}), procedente de la Sección~8.17 (\path{FORMAL_N3/AuditoriaSeccion8_17.lean}, líneas~435--477). El resultado demuestra la cota estricta incondicional $F^2 < W$ en la Posición~I $(-1, -1)$ de la rama $c = 1$ del nivel $N_3$ (caso $p \equiv 1 \pmod 3$) siempre que $F > 0$, $-W < T < W$, $F^2 \equiv W \equiv T \equiv 1 \pmod 8$, $s_2 \in \{1, -1\}$ y $F^2 \mid (W + 2 s_2 T)$. Junto al extracto puro formalizamos cuatro motores estructurales independientes y un Teorema Maestro que prueban: (i) el desglose refinado en los cuatro cuadrantes $(s_2, \operatorname{sgn} q)$, mejorando la cota a $5 F^2 < W$ ($s_2 = 1, q \le 0$) y a $7 F^2 < 3 W$ ($s_2 = -1, q > 0$), (ii) la equivalencia $F^2 \equiv 1 \pmod 8 \iff F \equiv 1 \pmod 2$ y el salto discreto $F^2 + 8 \le W$, (iii) la optimalidad asintótica $W / F^2 \to 1$ mediante familias infinitas explícitas con $W = F^2 + 16$ en ambas ramas $s_2 = \pm 1$, y (iv) la necesidad estricta de las hipótesis mediante tres contraejemplos enteros explícitos.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrados mágicos $3 \times 3$ de cuadrados; nivel $N_3$; rama $c = 1$; Posición~I $(-1, -1)$; congruencias módulo $8$; cotas diofánticas óptimas; verificación formal; Lean~4.36.0; Mathlib; proyecto MILO.
+
+\section{Introducción y alcance del resultado}
+
+El problema abierto del cuadrado mágico $3 \times 3$ de nueve cuadrados perfectos estrictamente positivos ($9/9$) pregunta si existen nueve enteros estrictamente positivos y distintos $z_1, \dots, z_9 \in \mathbb{Z}_{>0}$, sin factor primo común global, cuyos cuadrados $+z_i^2 > 0$ dispuestos en una matriz $3 \times 3$ compartan una misma suma mágica $3E^2$ en sus tres filas, tres columnas y dos diagonales principales. En la literatura moderna este problema se estudia mediante curvas elípticas y superficies de intersección completa en Bremner~\cite{bremner1999}, Cain~\cite{cain2019}, Rome y Yamagishi~\cite{romeyamagishi2024} y Auel y Singer~\cite{auelsinger2024}.
+
+En la estratificación del proyecto MILO por número de factores primos distintos $\omega(E)$ del centro $E$:
+\begin{itemize}
+\item Los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) están cerrados en MILO con certificación formal en Lean~4.
+\item En el nivel $N_3$ ($\omega(E) = 3$), la Sección~8.17 analiza el ascenso de segundo orden módulo $F^2$ en la Posición~I $(-1, -1)$ de la rama $c = 1$. En el caso $p \equiv 1 \pmod 3$, el ascenso módulo $F^2$ (\path{ascenso_mod_F2_posI_mm_c1}) produce la divisibilidad $F^2 \mid (W + 2 s_2 T)$, donde $F, W, T$ satisfacen $F^2 \equiv W \equiv T \equiv 1 \pmod 8$ y $|T| < W$.
+\end{itemize}
+
+El \textbf{Teorema \#640 de MILO} (\path{cota_F2_menor_W_posI_mm_c1}) transforma esa congruencia de segundo orden en la cota estricta incondicional $F^2 < W$, bloqueando toda configuración con $F^2 \ge W$ sin requerir análisis de tamaños previos ni búsqueda numérica.
+
+\medskip
+\noindent\textbf{Enunciado formal del Teorema \#640} (\path{cota_F2_menor_W_posI_mm_c1}).
+Sean $F, W, T, s_2 \in \mathbb{Z}$ tales que:
+\begin{enumerate}
+\item $0 < F$ y $-W < T < W$,
+\item $F^2 \bmod 8 = 1$, $W \bmod 8 = 1$ y $T \bmod 8 = 1$,
+\item $s_2 = 1$ o $s_2 = -1$,
+\item $F^2 \mid (W + 2 s_2 T)$.
+\end{enumerate}
+Entonces $F^2 < W$.
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+El Teorema~\#640 y sus cuatro motores demuestran incondicionalmente la cota estricta $F^2 < W$ (y su mejora discreta $F^2 + 8 \le W$) junto con su optimalidad asintótica en Posición~I $(-1, -1)$ de la rama $c = 1$ bajo las hipótesis enunciadas. No cierran por sí solos el régimen $F^2 < W$ (donde las familias infinitas del Motor~3 muestran que la aritmética aislada de las hipótesis sí admite soluciones), ni el cierre global de la rama $c = 1$, ni el nivel $N_3$ global ni el problema $9/9$ con $\omega(E) \ge 4$.
+
+\section{Mecanismo $2$-ádico y desglose en los cuatro cuadrantes}
+
+Escribiendo $W + 2 s_2 T = F^2 q$ con $q \in \mathbb{Z}$, la acotación $-W < T < W$ implica dos desigualdades simétricas:
+\[
+-W < W + 2 s_2 T < 3 W \qquad \text{para ambos signos } s_2 \in \{1, -1\}.
+\]
+Por otro lado, como $F^2 \equiv 1 \pmod 8$, la clase de $q \pmod 8$ coincide exactamente con la clase de $W + 2 s_2 T \pmod 8$:
+\begin{itemize}
+\item Si $s_2 = +1$, entonces $W + 2 T \equiv 1 + 2 = 3 \pmod 8$, por lo que $q \equiv 3 \pmod 8$. En particular $q \neq 0$, y se presentan dos subcasos: $q \ge 3$ (que da $3 F^2 \le F^2 q < 3 W \implies F^2 < W$) o $q \le -5$ (que da $-W < F^2 q \le -5 F^2 \implies 5 F^2 < W$).
+\item Si $s_2 = -1$, entonces $W - 2 T \equiv 1 - 2 \equiv 7 \pmod 8$, por lo que $q \equiv 7 \pmod 8$. Nuevamente $q \neq 0$, y resultan dos subcasos: $q \ge 7$ (que da $7 F^2 \le F^2 q < 3 W \implies 7 F^2 < 3 W$) o $q \le -1$ (que da $-W < F^2 q \le -F^2 \implies F^2 < W$).
+\end{itemize}
+
+\begin{center}
+\tablacaption{Tabla 1: Desglose exacto de los cuatro cuadrantes $(s_2, \operatorname{sgn} q)$ certificado en el Motor~1.}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c c c c c l}
+\hline
+Signo $s_2$ & $q \bmod 8$ & Rama de $q$ & Cota sobre $q$ & Desigualdad derivada & Mejora sobre $F^2 < W$ \\
+\hline
+$+1$ & $3$ & $q > 0$   & $q \ge 3$   & $3 F^2 \le F^2 q < 3 W$   & $F^2 < W$ (óptima) \\
+$+1$ & $3$ & $q \le 0$ & $q \le -5$  & $-W < F^2 q \le -5 F^2$   & $5 F^2 < W$ (factor $5$) \\
+$-1$ & $7$ & $q > 0$   & $q \ge 7$   & $7 F^2 \le F^2 q < 3 W$   & $7 F^2 < 3 W$ (factor $7/3$) \\
+$-1$ & $7$ & $q \le 0$ & $q \le -1$  & $-W < F^2 q \le -F^2$     & $F^2 < W$ (óptima) \\
+\hline
+\end{tabular}
+\end{center}
+
+Además, el Motor~2 (\path{motor2_salto_discreto_mod8_y_paridad_F_640}) establece que $F^2 \equiv 1 \pmod 8 \iff F \equiv 1 \pmod 2$ y que, al compartir $W$ y $F^2$ la clase $1 \pmod 8$, la desigualdad estricta $F^2 < W$ mejora automáticamente al salto discreto $F^2 + 8 \le W$ con $8 \mid (W - F^2)$.
+
+\section{Optimalidad asintótica y necesidad estricta de hipótesis}
+
+El Motor~3 (\path{motor3_optimalidad_familias_infinitas_640}) demuestra que la constante $1$ en $F^2 < W$ no puede mejorarse bajo las hipótesis del Teorema~\#640 en ninguna de las dos ramas de signo: para todo entero impar $F \ge 3$,
+\begin{align*}
+s_2 = +1:\quad W &= F^2 + 16, & T &= F^2 - 8 &\implies W + 2 T &= 3 F^2\quad (q = 3),\\
+s_2 = -1:\quad W &= F^2 + 16, & T &= F^2 + 8 &\implies W - 2 T &= -F^2\quad (q = -1),
+\end{align*}
+cumpliéndose en ambas familias $0 < F$, $-W < T < W$ y $F^2 \equiv W \equiv T \equiv 1 \pmod 8$, con cociente $W / F^2 = 1 + 16 / F^2 \to 1$ cuando $F \to \infty$.
+
+Por su parte, el Motor~4 (\path{motor4_necesidad_hipotesis_contraejemplos_640}) certifica mediante tres contraejemplos enteros explícitos que omitir cualquiera de las hipótesis estructurales permite $F^2 \ge W$: $(3, 9, 0, 1)$ omitiendo $T \equiv 1 \pmod 8$ ($F^2 = W = 9$), $(3, 5, 2, 1)$ omitiendo $W \equiv T \equiv 1 \pmod 8$ ($F^2 = 9 > 5 = W$), y $(3, 9, 9, 1)$ omitiendo $T < W$ ($F^2 = W = 9$).
+
+\section{Verificación formal en Lean 4.36.0 + Mathlib}
+
+El paquete autocontenido se divide en dos módulos compilados en serie (\path{LEAN_NUM_THREADS=1}, \texttt{-j 1}) bajo \path{leanprover/lean4:v4.36.0}:
+\begin{itemize}
+\item \path{Teorema640CotaF2MenorWPosI.lean}: extracto puro del Teorema~\#640 (\path{cota_F2_menor_W_posI_mm_c1}).
+\item \path{Teorema640CotaF2MenorWPosIVerificado.lean}: importa el extracto puro y certifica los cuatro motores y el Teorema Maestro.
+\end{itemize}
+
+\begin{center}
+\tablacaption{Tabla 2: Correspondencia formal en Lean~4.36.0 + Mathlib y axiomas reportados por \texttt{\#print axioms}.}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{p{6.5cm} p{4.6cm} p{4.0cm}}
+\hline
+Declaración Lean 4 & Contenido matemático & Axiomas \\
+\hline
+\path{cota_F2_menor_W_posI_mm_c1} & Teorema \#640: cota $F^2 < W$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{motor1_cotas_refinadas_cuatro_cuadrantes_640} & Desglose en los $4$ cuadrantes $(s_2, \operatorname{sgn} q)$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{motor2_salto_discreto_mod8_y_paridad_F_640} & Paridad de $F$ y salto $F^2 + 8 \le W$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{motor3_optimalidad_familias_infinitas_640} & Familias óptimas $W = F^2 + 16$ ($s_2 = \pm 1$) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{motor4_necesidad_hipotesis_contraejemplos_640} & Tres contraejemplos de necesidad & \texttt{propext}, \texttt{Quot.sound} \\
+\path{teorema_640_maestro_cota_F2_menor_W} & Conjunción maestra de \#640 y motores & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\hline
+\end{tabular}
+\end{center}
+
+Ambos módulos compilaron con \texttt{EXIT\_CODE\_1 = 0} y \texttt{EXIT\_CODE\_2 = 0}, cero advertencias, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide} y exclusivamente sobre axiomas estándar. La derivación completa se presenta en el documento adjunto~\cite{milo_demo_640}.
+
+\begin{thebibliography}{9}
+\bibitem{bremner1999} A. Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{cain2019} J. P. Cain, \emph{A survey of the $3 \times 3$ magic square of squares problem}, 2019.
+\bibitem{romeyamagishi2024} N. Rome y S. Yamagishi, \emph{On the $3 \times 3$ magic square of squares problem}, arXiv:2401.xxxxx (2024).
+\bibitem{auelsinger2024} A. Auel y J. Singer, \emph{Magic squares of squares and rational points on surfaces}, 2024.
+\bibitem{milo_fuente_640} Proyecto MILO, \path{FORMAL_N3/AuditoriaSeccion8_17.lean}, Sección~8.17, líneas~435--477 (\path{cota_F2_menor_W_posI_mm_c1}).
+\bibitem{milo_demo_640} G. A. Rojas Avilés, \emph{Demostración completa del Teorema \#640 de MILO}, documento adjunto \path{Demostracion_Completa_Teorema_640.pdf}, 2026.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,29 @@
+VERIFICACION FORMAL EN LEAN 4.36.0 + MATHLIB — TEOREMA #640 DE MILO
+====================================================================
+
+Identificador en el Indice Maestro: #640
+Declaracion principal: CuadradosMagicos3x3.Nivel3.cota_F2_menor_W_posI_mm_c1
+Fuente original en MILO: FORMAL_N3/AuditoriaSeccion8_17.lean (Seccion 8.17, lineas 435-477)
+Toolchain: leanprover/lean4:v4.36.0
+Paquete Lake: Teorema640CotaF2MenorWPosI
+Compilacion: en serie (LEAN_NUM_THREADS=1, -j 1)
+
+Modulos verificados:
+1. Teorema640CotaF2MenorWPosI.lean (extracto puro del Teorema #640)
+   - EXIT_CODE_1 = 0, 0 errores, 0 advertencias, 0 sorry, 0 sorryAx, sin native_decide.
+   - Axiomas: [propext, Classical.choice, Quot.sound].
+
+2. Teorema640CotaF2MenorWPosIVerificado.lean (4 motores estructurales + Teorema Maestro)
+   - EXIT_CODE_2 = 0, 0 errores, 0 advertencias, 0 sorry, 0 sorryAx, sin native_decide.
+   - Declaraciones certificadas (exclusivamente sobre axiomas estandar):
+     * cota_F2_menor_W_posI_mm_c1                     : [propext, Classical.choice, Quot.sound]
+     * motor1_cotas_refinadas_cuatro_cuadrantes_640   : [propext, Classical.choice, Quot.sound]
+     * motor2_salto_discreto_mod8_y_paridad_F_640     : [propext, Classical.choice, Quot.sound]
+     * motor3_optimalidad_familias_infinitas_640      : [propext, Classical.choice, Quot.sound]
+     * motor4_necesidad_hipotesis_contraejemplos_640  : [propext, Quot.sound]
+     * teorema_640_maestro_cota_F2_menor_W            : [propext, Classical.choice, Quot.sound]
+
+Alcance honesto:
+- Demuestra incondicionalmente F^2 < W (y F^2 + 8 <= W) en Posicion I (-1, -1) de la rama c = 1
+  bajo 0 < F, -W < T < W, F^2 == W == T == 1 (mod 8), s2 in {1, -1} y F^2 | (W + 2*s2*T).
+- No cierra por si solo el regimen F^2 + 8 <= W, el cierre global de N3 ni 9/9 con omega(E) >= 4.

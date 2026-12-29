@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+
+\title{\textbf{Demostración completa del Teorema \#640 de MILO (\texttt{cota\_F2\_menor\_W\_posI\_mm\_c1})}\\[0.4em]
+\large Análisis $2$-ádico módulo $8$, cuatro cuadrantes de $(s_2, \operatorname{sgn} q)$, familias óptimas y contraejemplos de necesidad}
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{28 de diciembre de 2026 (Honda, Tolima)}
+
+\begin{document}
+\maketitle
+
+\section{Introducción y alcance del resultado}
+
+Este documento presenta la demostración completa, rigurosa y autocontenida del \textbf{Teorema \#640} del Índice Maestro de MILO (\path{CuadradosMagicos3x3.Nivel3.cota_F2_menor_W_posI_mm_c1}), procedente de \path{FORMAL_N3/AuditoriaSeccion8_17.lean} (Sección~8.17, líneas~435--477), junto con sus cuatro motores estructurales y su Teorema Maestro verificados formalmente en Lean~4.36.0 + Mathlib.
+
+En el problema $9/9$ estrictamente positivo ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, nueve cuadrados distintos y primitivos con las ocho sumas mágicas iguales), los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) están cerrados en MILO. En el nivel $N_3$ ($\omega(E) = 3$), el ascenso de segundo orden módulo $F^2$ en la Posición~I $(-1, -1)$ de la rama $c = 1$ (Sección~8.17, caso $p \equiv 1 \pmod 3$) conduce a la divisibilidad $F^2 \mid (W + 2 s_2 T)$ bajo las congruencias $2$-ádicas $F^2 \equiv W \equiv T \equiv 1 \pmod 8$ y la franja $-W < T < W$. El Teorema~\#640 deduce de aquí la cota estricta incondicional $F^2 < W$.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#640 y sus motores.}
+\begin{enumerate}
+\item \textbf{Teorema \#640 (\texttt{cota\_F2\_menor\_W\_posI\_mm\_c1}):} Para cualesquiera $F, W, T, s_2 \in \mathbb{Z}$ con $0 < F$, $-W < T < W$, $F^2 \equiv W \equiv T \equiv 1 \pmod 8$, $s_2 \in \{1, -1\}$ y $F^2 \mid (W + 2 s_2 T)$, se cumple $F^2 < W$.
+\item \textbf{Motor~1 (\texttt{motor1\_cotas\_refinadas\_cuatro\_cuadrantes\_640}):} Desglose exacto por $(s_2, \operatorname{sgn} q)$ en $W + 2 s_2 T = F^2 q$, demostrando $q \ge 3 \land F^2 < W$ ($s_2 = 1, q > 0$), $q \le -5 \land 5 F^2 < W$ ($s_2 = 1, q \le 0$), $q \ge 7 \land 7 F^2 < 3 W$ ($s_2 = -1, q > 0$) y $q \le -1 \land F^2 < W$ ($s_2 = -1, q \le 0$).
+\item \textbf{Motor~2 (\texttt{motor2\_salto\_discreto\_mod8\_y\_paridad\_F\_640}):} Equivalencia $F^2 \bmod 8 = 1 \iff F \bmod 2 = 1$ y mejora discreta $F^2 + 8 \le W$ con $8 \mid (W - F^2)$.
+\item \textbf{Motor~3 (\texttt{motor3\_optimalidad\_familias\_infinitas\_640}):} Familias infinitas explícitas para todo impar $F \ge 3$ con $W = F^2 + 16$ en ambas ramas $s_2 = 1$ ($T = F^2 - 8, q = 3$) y $s_2 = -1$ ($T = F^2 + 8, q = -1$), probando que la constante $1$ es asintóticamente óptima ($W / F^2 \to 1$).
+\item \textbf{Motor~4 (\texttt{motor4\_necesidad\_hipotesis\_contraejemplos\_640}):} Tres contraejemplos enteros explícitos que certifican la necesidad estricta de $T \equiv 1 \pmod 8$, $W \equiv 1 \pmod 8$ y $T < W$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+El Teorema~\#640 y sus motores cierran incondicionalmente el régimen $F^2 \ge W$ (y de hecho $F^2 + 8 > W$) en Posición~I $(-1, -1)$ de la rama $c = 1$ bajo las hipótesis enunciadas. No cierran por sí solos el régimen $F^2 + 8 \le W$, ni el cierre global de la rama $c = 1$, ni el nivel $N_3$ global ni el problema $9/9$ con $\omega(E) \ge 4$.
+
+\section{Paso 1: Acotación de la franja y reducción $2$-ádica módulo $8$}
+
+De la hipótesis de divisibilidad $F^2 \mid (W + 2 s_2 T)$ existe un entero $q \in \mathbb{Z}$ tal que
+\[
+W + 2 s_2 T = F^2 q.
+\]
+Como $0 < F$, se tiene $0 < F^2$. Además, la franja estricta $-W < T < W$ implica $0 < W$ (sumando $-W < T$ y $T < W$ resulta $-W < W$, luego $2 W > 0$) y acota ambos extremos de $W + 2 s_2 T$:
+\begin{align*}
+s_2 = +1:\quad & W + 2(-W) < W + 2 T < W + 2 W \iff -W < F^2 q < 3 W,\\
+s_2 = -1:\quad & W - 2 W < W - 2 T < W - 2(-W) \iff -W < F^2 q < 3 W.
+\end{align*}
+En consecuencia, la doble desigualdad estricta $-W < F^2 q < 3 W$ es invariante frente al signo $s_2 \in \{1, -1\}$.
+
+A continuación proyectamos $W + 2 s_2 T = F^2 q$ módulo $8$. Por la multiplicatividad del resto euclidiano (\path{Int.mul_emod}) y la hipótesis $F^2 \bmod 8 = 1$:
+\[
+(W + 2 s_2 T) \bmod 8 = (F^2 q) \bmod 8 = \bigl((F^2 \bmod 8)(q \bmod 8)\bigr) \bmod 8 = q \bmod 8.
+\]
+Sustituyendo $W \bmod 8 = 1$ y $T \bmod 8 = 1$ se obtienen dos clases exactas y necesariamente no nulas:
+\begin{itemize}
+\item Si $s_2 = +1$, entonces $q \bmod 8 = (1 + 2 \cdot 1) \bmod 8 = 3$.
+\item Si $s_2 = -1$, entonces $q \bmod 8 = (1 - 2 \cdot 1) \bmod 8 = 7$.
+\end{itemize}
+En ambos casos queda excluido $q = 0$, así como $q = 1, 2$ (cuando $s_2 = +1$) y $q = 1, \dots, 6$ (cuando $s_2 = -1$).
+
+\section{Paso 2: Análisis de los cuatro cuadrantes $(s_2, \operatorname{sgn} q)$ (Teorema \#640 y Motor 1)}
+
+Distinguimos sistemáticamente los dos signos $s_2 \in \{1, -1\}$ y el signo del cociente $q \in \mathbb{Z}$:
+
+\begin{enumerate}
+\item \textbf{Cuadrante I ($s_2 = +1$, $q > 0$):} Como $q \bmod 8 = 3$ y $q > 0$, el menor entero posible es $q = 3$, luego $q \ge 3$. Multiplicando por $F^2 > 0$ y aplicando $F^2 q < 3 W$:
+\[
+3 F^2 \le F^2 q = W + 2 T < 3 W \implies 3 F^2 < 3 W \implies F^2 < W.
+\]
+\item \textbf{Cuadrante II ($s_2 = +1$, $q \le 0$):} Como $q \bmod 8 = 3$ y $q \le 0$, el mayor entero posible es $q = -5$ (pues $-5 = -1 \cdot 8 + 3$), luego $q \le -5$. Multiplicando por $F^2 > 0$ y usando $-W < F^2 q$:
+\[
+-W < F^2 q \le -5 F^2 \implies 5 F^2 < W \quad (\text{en particular } F^2 < W).
+\]
+\item \textbf{Cuadrante III ($s_2 = -1$, $q > 0$):} Como $q \bmod 8 = 7$ y $q > 0$, el menor entero posible es $q = 7$, luego $q \ge 7$. Multiplicando por $F^2 > 0$ y usando $F^2 q < 3 W$:
+\[
+7 F^2 \le F^2 q = W - 2 T < 3 W \implies 7 F^2 < 3 W \implies F^2 < \tfrac{3}{7} W < W.
+\]
+\item \textbf{Cuadrante IV ($s_2 = -1$, $q \le 0$):} Como $q \bmod 8 = 7$ y $q \le 0$, el mayor entero posible es $q = -1$ (pues $-1 = -1 \cdot 8 + 7$), luego $q \le -1$. Multiplicando por $F^2 > 0$ y usando $-W < F^2 q$:
+\[
+-W < F^2 q \le -F^2 \implies F^2 < W.
+\]
+\end{enumerate}
+
+En los cuatro cuadrantes se obtiene $F^2 < W$, demostrando incondicionalmente el Teorema~\#640 y el refinamiento completo del Motor~1. $\square$
+
+\begin{center}
+\tablacaption{Tabla 1: Resumen de los cuatro cuadrantes $(s_2, \operatorname{sgn} q)$ del Motor~1 y cota resultante sobre $W / F^2$.}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c c c c c l}
+\hline
+Cuadrante & $s_2$ & $q \bmod 8$ & Cota extrema en $q$ & Desigualdad exacta & Cota sobre $W / F^2$ \\
+\hline
+I   & $+1$ & $3$ & $q \ge 3$  & $3 F^2 \le W + 2 T < 3 W$ & $W / F^2 > 1$ (óptima) \\
+II  & $+1$ & $3$ & $q \le -5$ & $-W < W + 2 T \le -5 F^2$ & $W / F^2 > 5$ (refinada) \\
+III & $-1$ & $7$ & $q \ge 7$  & $7 F^2 \le W - 2 T < 3 W$ & $W / F^2 > 7/3$ (refinada) \\
+IV  & $-1$ & $7$ & $q \le -1$ & $-W < W - 2 T \le -F^2$   & $W / F^2 > 1$ (óptima) \\
+\hline
+\end{tabular}
+\end{center}
+
+Obsérvese que los dos cuadrantes no extremos (II y III) producen mejoras estrictas sobre $F^2 < W$ ($5 F^2 < W$ y $7 F^2 < 3 W$, respectivamente), mientras que los dos cuadrantes extremos (I con $q = 3$ y IV con $q = -1$) fijan exactamente el umbral óptimo $W / F^2 > 1$ que alcanzaremos asintóticamente en el Paso~4.
+
+\section{Paso 3: Caracterización de paridad y salto discreto $F^2 + 8 \le W$ (Motor 2)}
+
+En el Motor~2 (\path{motor2_salto_discreto_mod8_y_paridad_F_640}) comprobamos primero que la condición $F^2 \bmod 8 = 1$ equivale exactamente a que $F$ sea impar: reduciendo $F \bmod 8 \in \{0, 1, 2, 3, 4, 5, 6, 7\}$, sus cuadrados módulo $8$ son respectivamente $\{0, 1, 4, 1, 0, 1, 4, 1\}$, tomando el valor $1$ si y solo si $F \bmod 8 \in \{1, 3, 5, 7\}$, es decir, $F \bmod 2 = 1$.
+
+Por otra parte, una vez establecida la desigualdad estricta $F^2 < W$ del Teorema~\#640, la diferencia $W - F^2$ es un entero estrictamente positivo que satisface
+\[
+(W - F^2) \bmod 8 = (1 - 1) \bmod 8 = 0 \implies 8 \mid (W - F^2).
+\]
+El menor múltiplo positivo de $8$ es $8$, por lo que $W - F^2 \ge 8$, es decir, $F^2 + 8 \le W$.
+
+\section{Paso 4: Optimalidad asintótica mediante familias infinitas (Motor 3)}
+
+Podría preguntarse si la constante $1$ en $F^2 < W$ es mejorable a un factor $c > 1$ bajo las hipótesis del Teorema~\#640. El Motor~3 (\path{motor3_optimalidad_familias_infinitas_640}) responde negativamente exhibiendo dos familias infinitas explícitas para todo entero impar $F \ge 3$ (de modo que $F^2 \ge 9$ y $F^2 \bmod 8 = 1$):
+\begin{itemize}
+\item \textbf{Rama $s_2 = +1$ ($q = 3$):} $W = F^2 + 16$ y $T = F^2 - 8$. Como $F^2 \ge 9$, se cumple $-W = -F^2 - 16 < F^2 - 8 = T < F^2 + 16 = W$, $W \bmod 8 = T \bmod 8 = 1$ y $W + 2 T = (F^2 + 16) + 2(F^2 - 8) = 3 F^2$.
+\item \textbf{Rama $s_2 = -1$ ($q = -1$):} $W = F^2 + 16$ y $T = F^2 + 8$. Se cumple $-W < 0 < T < W$, $W \bmod 8 = T \bmod 8 = 1$ y $W - 2 T = (F^2 + 16) - 2(F^2 + 8) = -F^2$.
+\end{itemize}
+
+\begin{center}
+\tablacaption{Tabla 2: Primeros miembros de las familias óptimas del Motor~3 ($W = F^2 + 16$, $W / F^2 \to 1$).}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{c c c c c c c}
+\hline
+$F$ & $F^2$ & $W = F^2 + 16$ & $T_+ = F^2 - 8$ & $W + 2 T_+ = 3 F^2$ & $T_- = F^2 + 8$ & $W - 2 T_- = -F^2$ \\
+\hline
+$3$  & $9$   & $25$  & $1$   & $27 = 3 \cdot 9$    & $17$  & $-9 = -1 \cdot 9$ \\
+$5$  & $25$  & $41$  & $17$  & $75 = 3 \cdot 25$   & $33$  & $-25 = -1 \cdot 25$ \\
+$7$  & $49$  & $65$  & $41$  & $147 = 3 \cdot 49$  & $57$  & $-49 = -1 \cdot 49$ \\
+$9$  & $81$  & $97$  & $73$  & $243 = 3 \cdot 81$  & $89$  & $-81 = -1 \cdot 81$ \\
+$11$ & $121$ & $137$ & $113$ & $363 = 3 \cdot 121$ & $129$ & $-121 = -1 \cdot 121$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Como $W / F^2 = 1 + 16 / F^2 \to 1$ cuando $F \to \infty$, ninguna constante $c > 1$ satisface $c F^2 < W$ universalmente.
+
+\section{Paso 5: Necesidad estricta de las hipótesis mediante contraejemplos (Motor 4)}
+
+El Motor~4 (\path{motor4_necesidad_hipotesis_contraejemplos_640}) certifica tres contraejemplos enteros explícitos donde $F^2 < W$ falla en cuanto se relaja alguna de las hipótesis del Teorema~\#640:
+
+\begin{center}
+\tablacaption{Tabla 3: Contraejemplos enteros explícitos que certifican la necesidad de cada hipótesis (Motor~4).}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{p{3.9cm} c c c c p{7.6cm}}
+\hline
+Hipótesis omitida & $F$ & $W$ & $T$ & $s_2$ & Verificación y fallo de $F^2 < W$ \\
+\hline
+$T \bmod 8 = 1$ ($T = 0$)        & $3$ & $9$ & $0$ & $+1$ & $-9 < 0 < 9$, $W + 2T = 9 = 1 \cdot 3^2$, pero $F^2 = 9 = W$ \\
+$W \bmod 8 = 1$ ($W = 5, T = 2$) & $3$ & $5$ & $2$ & $+1$ & $-5 < 2 < 5$, $W + 2T = 9 = 1 \cdot 3^2$, pero $F^2 = 9 > 5 = W$ \\
+$T < W$ ($T = W = 9$)            & $3$ & $9$ & $9$ & $+1$ & $F^2 \equiv W \equiv T \equiv 1 \pmod 8$, $W + 2T = 27 = 3 \cdot 3^2$, pero $F^2 = 9 = W$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 + Mathlib y alcance honesto}
+
+El paquete autocontenido se compila en serie (\path{LEAN_NUM_THREADS=1}, \texttt{-j 1}) bajo \path{leanprover/lean4:v4.36.0} con \texttt{EXIT\_CODE\_1 = 0}, \texttt{EXIT\_CODE\_2 = 0}, cero advertencias, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide} y exclusivamente sobre axiomas estándar:
+\begin{itemize}
+\item \path{Teorema640CotaF2MenorWPosI.lean}: extracto puro del Teorema~\#640 (\path{cota_F2_menor_W_posI_mm_c1}).
+\item \path{Teorema640CotaF2MenorWPosIVerificado.lean}: cuatro motores estructurales y Teorema Maestro.
+\end{itemize}
+
+\begin{center}
+\tablacaption{Tabla 4: Declaraciones certificadas con \texttt{\#print axioms} en Lean~4.36.0 + Mathlib.}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{p{6.5cm} p{4.6cm} p{4.0cm}}
+\hline
+Declaración & Rol en la demostración & Axiomas reportados \\
+\hline
+\path{cota_F2_menor_W_posI_mm_c1} & Teorema \#640 (Pasos~1--2) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{motor1_cotas_refinadas_cuatro_cuadrantes_640} & Paso~2 (4 cuadrantes) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{motor2_salto_discreto_mod8_y_paridad_F_640} & Paso~3 ($F^2 + 8 \le W$) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{motor3_optimalidad_familias_infinitas_640} & Paso~4 (familias óptimas) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{motor4_necesidad_hipotesis_contraejemplos_640} & Paso~5 (contraejemplos) & \texttt{propext}, \texttt{Quot.sound} \\
+\path{teorema_640_maestro_cota_F2_menor_W} & Conjunción maestra & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Cierre de alcance.}
+Queda formalmente certificada la cota diofántica incondicional $F^2 < W$ (y $F^2 + 8 \le W$) en Posición~I $(-1, -1)$ de la rama $c = 1$, junto con su refinamiento en los cuatro cuadrantes, su optimalidad asintótica y la necesidad estricta de sus hipótesis. El cierre global de $N_3$ y el problema $9/9$ con $\omega(E) \ge 4$ permanecen abiertos en MILO.
+
+\end{document}

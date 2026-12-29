@@ -1,0 +1,20 @@
+FECHA_LOCAL_HONDA: 2026-12-28 21:31:08
+TOOLCHAIN: leanprover/lean4:v4.36.0
+LEAN_ACTIVOS: 0
+EXIT_CODE_1: 0
+'CuadradosMagicos3x3.Nivel3.cota_F2_menor_W_posI_mm_c1' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+'CuadradosMagicos3x3.Nivel3.cota_F2_menor_W_posI_mm_c1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Nivel3.motor1_cotas_refinadas_cuatro_cuadrantes_640' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.motor2_salto_discreto_mod8_y_paridad_F_640' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.motor3_optimalidad_familias_infinitas_640' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.motor4_necesidad_hipotesis_contraejemplos_640' depends on axioms: [propext, Quot.sound]
+'CuadradosMagicos3x3.Nivel3.teorema_640_maestro_cota_F2_menor_W' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
